@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DominionOS - Sovereign AI Drone Intelligence</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #00ffe0;
+      --primary-dark: #00ccb3;
+      --dark: #0f0f0f;
+      --dark-light: #1a1a1a;
+      --gray: #888;
+      --light: #f0f0f0;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: var(--dark);
+      color: var(--light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    /* Navigation */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(10, 10, 10, 0.9);
+      backdrop-filter: blur(10px);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(0, 255, 224, 0.1);
+      transition: all 0.3s ease;
+    }
+    
+    .navbar.scrolled {
+      padding: 0.7rem 2rem;
+      background: rgba(10, 10, 10, 0.95);
+    }
+    
+    .nav-logo {
+      display: flex;
+      align-items: center;
+    }
+    
+    .nav-logo i {
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-right: 0.5rem;
+    }
+    
+    .nav-logo span {
+      font-weight: bold;
+      font-size: 1.4rem;
+      background: linear-gradient(90deg, var(--light) 0%, var(--primary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .nav-links {
+      display: flex;
+      list-style: none;
+    }
+    
+    .nav-links li {
+      margin: 0 1rem;
+    }
+    
+    .nav-links a {
+      color: var(--light);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+    
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+    
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--light);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    
+    header {
+      background: linear-gradient(135deg, var(--dark-light) 0%, #0a0a0a 100%);
+      padding: 8rem 2rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at top right, var(--primary-dark) 0%, transparent 70%);
+      opacity: 0.1;
+    }
+    
+    .logo-container {
+      margin-bottom: 1rem;
+    }
+    
+    .logo {
+      font-size: 4rem;
+      color: var(--primary);
+      filter: drop-shadow(0 0 10px rgba(0, 255, 224, 0.3));
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { filter: drop-shadow(0 0 10px rgba(0, 255, 224, 0.3)); }
+      50% { filter: drop-shadow(0 0 20px rgba(0, 255, 224, 0.5)); }
+      100% { filter: drop-shadow(0 0 10px rgba(0, 255, 224, 0.3)); }
+    }
+    
+    h1 {
+      font-size: 3.5rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(90deg, var(--light) 0%, var(--primary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+    
+    h2 {
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin: 1.5rem 0 1rem;
+    }
+    
+    h3 {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin: 1.2rem 0 0.8rem;
+    }
+    
+    .tagline {
+      font-size: 1.5rem;
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+    
+    section {
+      padding: 5rem 1rem;
+    }
+    
+    .section-dark {
+      background-color: var(--dark-light);
+    }
+    
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    
+    .feature-card {
+      background: linear-gradient(145deg, #1a1a1a, #151515);
+      border-radius: 10px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid rgba(0, 255, 224, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+    }
+    
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 5px;
+      height: 0;
+      background: var(--primary);
+      transition: height 0.5s ease;
+    }
+    
+    .feature-card:hover::before {
+      height: 100%;
+    }
+    
+    .feature-icon {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+    
+    .mission-section {
+      background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                  url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="%2300ffe0" opacity="0.1" x="0" y="0" width="100" height="100"/><path fill="%2300ffe0" opacity="0.2" d="M0 0L100 100M100 0L0 100"/></svg>');
+      background-size: cover;
+      text-align: center;
+      padding: 5rem 2rem;
+      border-radius: 15px;
+      margin: 4rem auto;
+      position: relative;
+      overflow: hidden;
+      max-width: 1000px;
+      box-shadow: 0 0 40px rgba(0, 255, 224, 0.2);
+      border: 1px solid var(--primary);
+    }
+    
+    .mission-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(0, 255, 224, 0.1) 0%, transparent 70%);
+      animation: rotate 20s linear infinite;
+      pointer-events: none;
+    }
+    
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    
+    .mission-content {
+      position: relative;
+      z-index: 2;
+    }
+    
+    .mission-title {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      text-shadow: 0 0 15px rgba(0, 255, 224, 0.5);
+    }
+    
+    .mission-text {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .btn {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: var(--dark);
+      padding: 1rem 2rem;
+      margin-top: 1rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1rem;
+      box-shadow: 0 5px 15px rgba(0, 255, 224, 0.3);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 100%;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      transition: width 0.3s ease;
+      z-index: -1;
+    }
+    
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 255, 224, 0.4);
+    }
+    
+    .btn:hover::before {
+      width: 100%;
+    }
+    
+    .btn-large {
+      padding: 1.2rem 2.5rem;
+      font-size: 1.2rem;
+    }
+    
+    .founder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin: 2rem 0;
+    }
+    
+    .founder-img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      font-size: 3rem;
+      color: var(--dark);
+      border: 3px solid var(--primary);
+      box-shadow: 0 0 20px rgba(0, 255, 224, 0.3);
+    }
+    
+    /* Applications Section */
+    .applications {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 3rem 0;
+    }
+    
+    .app-card {
+      background: linear-gradient(145deg, #1a1a1a, #151515);
+      border-radius: 10px;
+      padding: 2rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease;
+      border: 1px solid rgba(0, 255, 224, 0.1);
+      text-align: center;
+    }
+    
+    .app-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .app-icon {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+    
+    /* Contact Form */
+    .contact-form {
+      max-width: 600px;
+      margin: 2rem auto;
+      background: var(--dark-light);
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+    
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--light);
+    }
+    
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid rgba(0, 255, 224, 0.3);
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 5px;
+      color: var(--light);
+      font-family: inherit;
+    }
+    
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 10px rgba(0, 255, 224, 0.2);
+    }
+    
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      font-size: 0.9rem;
+      color: var(--gray);
+      background-color: var(--dark-light);
+      margin-top: 4rem;
+    }
+    
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 1.5rem 0;
+    }
+    
+    .footer-links a {
+      color: var(--gray);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+    
+    .security-note {
+      font-size: 0.9rem;
+      color: var(--gray);
+      margin-top: 2rem;
+      text-align: center;
+      font-style: italic;
+    }
+    
+    /* New animated drone element */
+    .drone-animation {
+      position: absolute;
+      top: 20px;
+      right: 5%;
+      font-size: 2rem;
+      color: var(--primary);
+      animation: fly 15s infinite linear;
+      opacity: 0.7;
+    }
+    
+    @keyframes fly {
+      0% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-100px, 50px) rotate(90deg); }
+      50% { transform: translate(-200px, 0) rotate(180deg); }
+      75% { transform: translate(-100px, -50px) rotate(270deg); }
+      100% { transform: translate(0, 0) rotate(360deg); }
+    }
+    
+    /* Back to top button */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+    
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .back-to-top:hover {
+      transform: translateY(-5px);
+      background: var(--primary-dark);
+    }
+    
+    /* Mobile Responsiveness */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 1rem;
+      }
+      
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 70px);
+        background: rgba(10, 10, 10, 0.95);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        transition: left 0.3s ease;
+      }
+      
+      .nav-links.active {
+        left: 0;
+      }
+      
+      .nav-links li {
+        margin: 1.5rem 0;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      h1 {
+        font-size: 2.5rem;
+      }
+      
+      .tagline {
+        font-size: 1.2rem;
+      }
+      
+      header {
+        padding: 6rem 1rem 3rem;
+        min-height: 80vh;
+      }
+      
+      .mission-title {
+        font-size: 2rem;
+      }
+      
+      .features, .applications {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (min-width: 769px) {
+      h1 {
+        font-size: 4rem;
+      }
+      
+      .tagline {
+        font-size: 1.8rem;
+      }
+      
+      .founder {
+        flex-direction: row;
+        text-align: left;
+      }
+      
+      .founder-img {
+        margin-right: 2rem;
+        margin-bottom: 0;
+      }
+      
+      .mission-title {
+        font-size: 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <i class="fas fa-shield-alt"></i>
+      <span>DominionOS</span>
+    </div>
+    <button class="mobile-menu-btn">
+      <i class="fas fa-bars"></i>
+    </button>
+    <ul class="nav-links">
+      <li><a href="#vision">Vision</a></li>
+      <li><a href="#technology">Technology</a></li>
+      <li><a href="#applications">Applications</a></li>
+      <li><a href="#mission">Mission</a></li>
+      <li><a href="#founder">Founder</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <div class="drone-animation">
+      <i class="fas fa-drone"></i>
+    </div>
+    <div class="logo-container">
+      <div class="logo">
+        <i class="fas fa-shield-alt"></i>
+      </div>
+    </div>
+    <h1>DominionOS</h1>
+    <div class="tagline">Sovereign AI Drone Intelligence</div>
+    <p>Autonomous. Conversational. Protective.</p>
+    <a href="#mission" class="btn btn-large">Discover Our Technology</a>
+  </header>
+
+  <section id="vision">
+    <div class="container">
+      <h2>Our Vision</h2>
+      <p>DominionOS is pioneering the next generation of autonomous systems with a sovereign AI operating platform designed for drones across all domains. Our technology enables intelligent coordination, natural interaction, and adaptive protection protocols while maintaining the highest ethical standards.</p>
+      
+      <div class="features">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-brain"></i>
+          </div>
+          <h3>Adaptive Intelligence</h3>
+          <p>Next-generation AI capable of real-time decision making and environmental adaptation while maintaining operational integrity.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-network-wired"></i>
+          </div>
+          <h3>Swarm Coordination</h3>
+          <p>Advanced mesh networking capabilities enabling seamless communication and coordination between autonomous units.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-shield-virus"></i>
+          </div>
+          <h3>Protection Protocols</h3>
+          <p>Proprietary defense mechanisms designed to ensure operational security and system integrity in challenging environments.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-dark" id="technology">
+    <div class="container">
+      <h2>Technology Overview</h2>
+      <p>DominionOS integrates cutting-edge technologies to create a robust platform for autonomous systems:</p>
+      
+      <ul>
+        <li>Real-time adaptive control systems with predictive capabilities</li>
+        <li>Secure sovereign network architecture with advanced encryption</li>
+        <li>Multi-modal communication systems for diverse operational environments</li>
+        <li>Advanced telemetry and pattern recognition dashboard</li>
+        <li>Ethical safeguard protocols ensuring responsible deployment</li>
+      </ul>
+      
+      <p class="security-note">Specific technical details are protected for security and intellectual property reasons.</p>
+    </div>
+  </section>
+
+  <section id="applications">
+    <div class="container">
+      <h2>Applications</h2>
+      <p>DominionOS technology enables a wide range of applications across multiple sectors:</p>
+      
+      <div class="applications">
+        <div class="app-card">
+          <div class="app-icon">
+            <i class="fas fa-house-fire"></i>
+          </div>
+          <h3>Emergency Response</h3>
+          <p>Rapid deployment for search and rescue, fire monitoring, and disaster assessment.</p>
+        </div>
+        
+        <div class="app-card">
+          <div class="app-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>Security & Surveillance</h3>
+          <p>Advanced perimeter monitoring and threat detection with real-time response capabilities.</p>
+        </div>
+        
+        <div class="app-card">
+          <div class="app-icon">
+            <i class="fas fa-truck"></i>
+          </div>
+          <h3>Logistics</h3>
+          <p>Autonomous delivery systems with optimized routing and payload management.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enhanced Mission Section -->
+  <div class="container" id="mission">
+    <div class="mission-section">
+      <div class="mission-content">
+        <h2 class="mission-title">Join Our Mission</h2>
+        <p class="mission-text">We're building the future of autonomous systems and we want you to be part of it. DominionOS is seeking strategic partners, investors, and collaborators who share our vision for responsible, cutting-edge technology.</p>
+        <p class="mission-text">Together, we can create systems that protect, communicate, and adapt to build a safer world.</p>
+        <a href="#contact" class="btn btn-large">Get Involved Today</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="founder">
+    <div class="container">
+      <h2>Founder's Story</h2>
+      <div class="founder">
+        <div class="founder-img">
+          <img src="founder_photo.jpg" alt="Photo of Richie Looney, Founder of DominionOS" style="max-width: 160px; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.18); display: block; margin: 0 auto;" />
+        </div>
+        <div>
+          <h3>Richie Looney</h3>
+          <p>As the visionary behind DominionOS, Richie brings a unique perspective to autonomous systems development. His journey from adversity to innovation has shaped the core principles of our technology—resilience, protection, and ethical advancement.</p>
+          <p>Under his guidance, DominionOS has evolved into a platform that balances cutting-edge capability with responsible implementation. With a background in both technology development and security systems, Richie has assembled a world-class team to bring DominionOS to the forefront of autonomous intelligence.</p>
+          <p>"We're not just building technology; we're creating systems that can make a real difference in protecting people and assets while operating with the highest ethical standards."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-dark" id="contact">
+    <div class="container">
+      <h2>Get In Touch</h2>
+      <p>For more information about partnership opportunities or to learn about our technology roadmap, please reach out to our team.</p>
+      
+      <div class="contact-form">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Your name">
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="Your email address">
+        </div>
+        
+        <div class="form-group">
+          <label for="interest">I'm interested in</label>
+          <select id="interest">
+            <option value="">Select an option</option>
+            <option value="partnership">Partnership Opportunities</option>
+            <option value="investment">Investment Information</option>
+            <option value="technology">Technical Details</option>
+            <option value="demo">Request a Demo</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" placeholder="How can we help you?"></textarea>
+        </div>
+        
+        <a href="#" id="sendMailBtn" class="btn" style="display:block;text-align:center;">Send Message</a>
+      </div>
+      
+      <p style="text-align: center; margin-top: 2rem;">Or email us directly at: <a href="mailto:ultraseekerlooney@gmail.com" style="color: var(--primary);">ultraseekerlooney@gmail.com</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="nav-logo">
+        <i class="fas fa-shield-alt"></i>
+        <span>DominionOS</span>
+      </div>
+      <p>Sovereign AI Drone Intelligence</p>
+      
+      <div class="footer-links">
+        <a href="#vision">Vision</a>
+        <a href="#technology">Technology</a>
+        <a href="#applications">Applications</a>
+        <a href="#mission">Mission</a>
+        <a href="#founder">Founder</a>
+        <a href="#contact">Contact</a>
+      </div>
+      
+      <p>&copy; 2025 DominionOS. All rights reserved.</p>
+      <p>Protecting the future through responsible innovation.</p>
+      <p>A <a href="https://looneyrichie.github.io/looney-algorithm/" style="color: var(--primary);">Looney Algorithm</a> Company</p>
+    </div>
+  </footer>
+  
+  <a href="#" class="back-to-top">
+    <i class="fas fa-arrow-up"></i>
+  </a>
+
+  <script>
+    // Contact form send message functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      var sendMailBtn = document.getElementById('sendMailBtn');
+      if (sendMailBtn) {
+        sendMailBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          var name = document.getElementById('name').value;
+          var email = document.getElementById('email').value;
+          var interest = document.getElementById('interest').value;
+          var message = document.getElementById('message').value;
+          var subject = encodeURIComponent('DominionOS Website Inquiry: ' + (interest || 'General'));
+          var body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nInterest: ' + interest + '\nMessage: ' + message);
+          window.location.href = 'mailto:ultraseekerlooney@gmail.com?subject=' + subject + '&body=' + body;
+        });
+      }
+    });
+    // Navigation and scroll effects
+    document.addEventListener('DOMContentLoaded', function() {
+      const navbar = document.querySelector('.navbar');
+      const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+      const navLinks = document.querySelector('.nav-links');
+      const backToTop = document.querySelector('.back-to-top');
+      
+      // Navbar scroll effect
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 50) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+        
+        // Back to top button
+        if (window.scrollY > 500) {
+          backToTop.classList.add('visible');
+        } else {
+          backToTop.classList.remove('visible');
+        }
+      });
+      
+      // Mobile menu toggle
+      mobileMenuBtn.addEventListener('click', function() {
+        navLinks.classList.toggle('active');
+      });
+      
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          const targetId = this.getAttribute('href');
+          if (targetId === '#') return;
+          
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            // Close mobile menu if open
+            navLinks.classList.remove('active');
+            
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
